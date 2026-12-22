@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mendola 3D Lab | Impresión 3D Personalizada</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0066FF">
+  <meta name="description" content="Mendola 3D Lab: impresión 3D personalizada desde $0.08 USD/g, más de 1,000 ideas, calculadora multicolor y cotización inmediata por WhatsApp.">
+  <link rel="canonical" href="https://mendola3dlab.pages.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_VE">
+  <meta property="og:title" content="Mendola 3D Lab | Impresión 3D Personalizada">
+  <meta property="og:description" content="Cotiza tu pieza por WhatsApp (+58 424 554 4185), calcula gramos y explora +1,000 ideas en 5 categorías.">
+  <meta property="og:url" content="https://mendola3dlab.pages.dev/">
+  <meta property="og:image" content="https://mendola3dlab.pages.dev/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mendola 3D Lab",
+    "url": "https://mendola3dlab.pages.dev/",
+    "telephone": "+584245544185",
+    "priceRange": "Desde $0.08 USD/g",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Barinas",
+      "addressCountry": "VE"
+    },
+    "sameAs": [
+      "https://wa.me/584245544185"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060b16;
+      --surface: #0d1629;
+      --card: #121f38;
+      --border: rgba(0, 194, 255, 0.18);
+      --text: #f4f7fb;
+      --muted: #9fb0cc;
+      --primary: #0066FF;
+      --accent: #00C2FF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(0,102,255,0.22), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 11, 22, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.02em; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
+    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .hero { padding: 72px 0 48px; display: grid; gap: 24px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.08; font-weight: 800; }
+    .grad { background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .muted { color: var(--muted); max-width: 68ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    section { padding: 44px 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+    .tab {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    input, select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-family: inherit;
+    }
+    .ideas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .idea { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .idea small { color: var(--accent); font-weight: 600; }
+    .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; align-items: end; }
+    .total-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 40;
+      background: #16a34a; color: #fff; padding: 14px 18px; border-radius: 999px;
+      text-decoration: none; font-weight: 800; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    footer { border-top: 1px solid var(--border); padding: 36px 0 64px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="m3d" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0066FF"/>
+              <stop offset="100%" stop-color="#00C2FF"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,6 56,20 56,44 32,58 8,44 8,20" stroke="url(#m3d)" stroke-width="3.5" fill="rgba(0,102,255,0.12)"/>
+          <polyline points="8,20 32,34 56,20" stroke="#00C2FF" stroke-width="2.5"/>
+          <line x1="32" y1="34" x2="32" y2="58" stroke="#00C2FF" stroke-width="2.5"/>
+        </svg>
+        <span>MENDOLA 3D LAB</span>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/584245544185?text=Hola%20Mendola%203D%20Lab%2C%20quiero%20cotizar%20una%20impresi%C3%B3n%203D." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span style="color:var(--accent);font-weight:700;font-size:.9rem;">INGENIERÍA ADITIVA • TARIFA BASE $0.08 USD / GRAMO</span>
+      <h1>Impresión 3D personalizada <span class="grad">sin límites de catálogo</span>.</h1>
+      <p class="muted">Tu creatividad es el límite; podemos hacer prácticamente lo que imagines. Envía una imagen, PDF o archivo STL/OBJ/3MF por WhatsApp o explora más de 1,000 ideas listas para cotizar.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://wa.me/584245544185?text=Hola%20Mendola%203D%20Lab%2C%20quiero%20enviar%20un%20archivo%20o%20referencia%20para%20cotizar." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="btn btn-ghost" href="#catalogo">Explorar +1,000 ideas</a>
+      </div>
+    </section>
+
+    <section id="tarifas">
+      <h2>Cómo trabajamos y cómo cobramos</h2>
+      <p class="muted" style="margin-top:6px;">Tarifa base de <strong>$0.08 USD por gramo</strong>. El diseño, modelado desde cero o búsqueda/adaptación de archivos se cotiza aparte.</p>
+      <div class="grid-3" style="margin-top:18px;">
+        <div class="card">
+          <h3>1. Desgaste y calibración</h3>
+          <p class="muted">Boquillas, extrusor, calibración térmica y horas de operación continua.</p>
+        </div>
+        <div class="card">
+          <h3>2. Material y procesos</h3>
+          <p class="muted">Filamentos técnicos, acabados especiales y tolerancias dimensionales.</p>
+        </div>
+        <div class="card">
+          <h3>3. Residuos multicolor</h3>
+          <p class="muted">En cambios de color se consideran purgas, torres de limpieza y desperdicio real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculadora">
+      <h2>Calculadora rápida estimada</h2>
+      <div class="card" style="margin-top:14px;">
+        <div class="calc">
+          <label>Gramos estimados
+            <input id="grams" type="number" min="5" value="120" style="width:100%;margin-top:6px;">
+          </label>
+          <label>Modo de color
+            <select id="colorMode" style="width:100%;margin-top:6px;">
+              <option value="1">Monocolor (base $0.08/g)</option>
+              <option value="1.35">Multicolor (+35% purga/residuos)</option>
+            </select>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;padding-bottom:10px;">
+            <input id="modeling" type="checkbox"> Requiere modelado/búsqueda aparte
+          </label>
+        </div>
+        <div class="total-box">
+          <div>
+            <div style="font-size:.85rem;color:var(--muted);">Estimado referencial</div>
+            <div id="estimate" style="font-size:1.6rem;font-weight:800;color:var(--accent);">$9.60 USD</div>
+          </div>
+          <a id="waCalc" class="btn btn-primary" target="_blank" rel="noopener">Enviar estimado a WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <h2>Catálogo interactivo (+1,020 ideas)</h2>
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Buscar idea (ej. básquet, fútbol, soporte, cofre)..." style="flex:1;min-width:220px;">
+        <select id="sportFilter">
+          <option value="all">Todos los enfoques</option>
+          <option value="Básquet">Básquet</option>
+          <option value="Fútbol">Fútbol</option>
+          <option value="Voleibol">Voleibol</option>
+          <option value="Pádel">Pádel</option>
+          <option value="Tenis">Tenis</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div class="ideas-grid" id="ideasGrid"></div>
+      <div class="actions" style="margin-top:16px;justify-content:space-between;align-items:center;">
+        <span id="pageInfo" class="muted"></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" id="prevPage" type="button">Anterior</button>
+          <button class="btn btn-ghost" id="nextPage" type="button">Siguiente</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;">
+      <div>
+        <strong>Mendola 3D Lab</strong> • Barinas, Venezuela<br>
+        WhatsApp directo: <a href="https://wa.me/584245544185" style="color:var(--accent);">+58 424 554 4185</a>
+      </div>
+      <div>Tarifa base: $0.08 USD/g • Diseño/modelado aparte</div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/584245544185?text=Hola%20Mendola%203D%20Lab%2C%20quiero%20cotizar%20una%20pieza." target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const PHONE = "584245544185";
+    const categories = ["Deportes", "Juguetes", "Fidgets", "Decoración", "Utilería"];
+    const sports = ["Básquet", "Fútbol", "Voleibol", "Pádel", "Tenis", "General"];
+    const nouns = {
+      "Deportes": ["Organizador de balones", "Soporte mural para balón", "Medidor de presión", "Porta silbato táctico", "Cono mini de agilidad", "Gancho de maleta deportiva", "Marcador de tanteo", "Soporte de trofeo", "Clip para cronómetro", "Placa de casillero"],
+      "Juguetes": ["Vehículo articulado", "Robot modular", "Nave espacial encajable", "Bloque de construcción", "Dron de exhibición", "Figura geométrica", "Pista de canicas", "Mini lanzador", "Criatura articulada", "Estación base"],
+      "Fidgets": ["Cubo infinito", "Engranaje de palma", "Spinner de precisión", "Slider magnético", "Anillo antiestrés", "Click switch 4 teclas", "Cadena flexible", "Rodillo texturizado", "Dodecaedro táctil", "Botón de rebote"],
+      "Decoración": ["Jarrón estanco geométrico", "Lámpara de litofanías", "Escultura de Voronoi", "Soporte para busto", "Reloj de pared modular", "Maceta con drenaje", "Panel acústico hexagonal", "Marco flotante", "Base para figura", "Centro de mesa"],
+      "Utilería": ["Soporte de auriculares", "Organizador de cables", "Cofre con llave física", "Base para laptop", "Gancho multiuso", "Separador de gaveta", "Porta herramientas", "Adaptador de tubo", "Caja de componentes", "Soporte de cámara"]
+    };
+
+    const CATALOG = [];
+    categories.forEach((cat, ci) => {
+      for (let i = 0; i < 204; i++) {
+        const base = nouns[cat][i % nouns[cat].length];
+        const sport = cat === "Deportes" ? sports[i % sports.length] : "General";
+        const grams = 25 + ((i * 17 + ci * 13) % 260);
+        CATALOG.push({
+          id: `${cat.slice(0,3).toUpperCase()}-${String(i+1).padStart(3,'0')}`,
+          category: cat,
+          sport,
+          title: `${base} ${sport !== "General" ? `(${sport}) ` : ""}#${i+1}`,
+          grams
+        });
+      }
+    });
+
+    let activeCat = "Deportes";
+    let page = 1;
+    const perPage = 12;
+
+    const tabsEl = document.getElementById("categoryTabs");
+    categories.forEach(cat => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab" + (cat === activeCat ? " active" : "");
+      b.textContent = cat;
+      b.onclick = () => {
+        activeCat = cat;
+        page = 1;
+        document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.textContent === cat));
+        renderCatalog();
+      };
+      tabsEl.appendChild(b);
+    });
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sp = document.getElementById("sportFilter").value;
+      const filtered = CATALOG.filter(item =>
+        item.category === activeCat &&
+        (sp === "all" || item.sport === sp) &&
+        (!q || item.title.toLowerCase().includes(q) || item.id.toLowerCase().includes(q))
+      );
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      page = Math.min(page, totalPages);
+      const slice = filtered.slice((page - 1) * perPage, page * perPage);
+
+      const grid = document.getElementById("ideasGrid");
+      grid.innerHTML = slice.map(it => {
+        const msg = encodeURIComponent(`Hola Mendola 3D Lab, quiero cotizar: ${it.title} (${it.category}, ~${it.grams}g, ref ${it.id}).`);
+        return `<div class="idea">
+          <small>${it.id} • ~${it.grams}g</small>
+          <strong>${it.title}</strong>
+          <a class="btn btn-ghost" style="padding:8px 12px;font-size:.85rem;margin-top:auto;" href="https://wa.me/${PHONE}?text=${msg}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        </div>`;
+      }).join("") || `<p class="muted">Sin resultados para ese filtro.</p>`;
+
+      document.getElementById("pageInfo").textContent = `${filtered.length} ideas en ${activeCat} • Página ${page} de ${totalPages}`;
+    }
+
+    document.getElementById("searchInput").oninput = () => { page = 1; renderCatalog(); };
+    document.getElementById("sportFilter").onchange = () => { page = 1; renderCatalog(); };
+    document.getElementById("prevPage").onclick = () => { if (page > 1) { page--; renderCatalog(); } };
+    document.getElementById("nextPage").onclick = () => { page++; renderCatalog(); };
+
+    function updateCalc() {
+      const g = Math.max(0, Number(document.getElementById("grams").value || 0));
+      const mult = Number(document.getElementById("colorMode").value || 1);
+      const modeText = mult > 1 ? "Multicolor" : "Monocolor";
+      const modeling = document.getElementById("modeling").checked;
+      const total = (g * 0.08 * mult).toFixed(2);
+      document.getElementById("estimate").textContent = `$${total} USD` + (modeling ? " + modelado" : "");
+      const text = encodeURIComponent(`Hola Mendola 3D Lab, estimado de calculadora: ${g}g, ${modeText}, base $${total} USD${modeling ? " (requiere modelado/búsqueda aparte)" : ""}.`);
+      document.getElementById("waCalc").href = `https://wa.me/${PHONE}?text=${text}`;
+    }
+    ["grams", "colorMode", "modeling"].forEach(id => document.getElementById(id).addEventListener("input", updateCalc));
+
+    renderCatalog();
+    updateCalc();
+  </script>
+</body>
+</html>

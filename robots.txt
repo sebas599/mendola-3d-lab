@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mendola3dlab.pages.dev/sitemap.xml
