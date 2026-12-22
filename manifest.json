@@ -1,0 +1,23 @@
+{
+  "name": "Mendola 3D Lab",
+  "short_name": "Mendola 3D",
+  "description": "Sitio web de impresión 3D personalizada (tarifa base $0.08 USD/g), catálogo de +1,000 ideas, calculadora y cotización por WhatsApp.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1087/1087840.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1087/1087840.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
